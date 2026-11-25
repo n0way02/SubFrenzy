@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
@@ -98,7 +99,7 @@ public sealed class MainWindow : Window
         // Title & live status badge
         ImGui.TextColored(Theme.YellowMain, "SUBFRENZY");
         ImGui.SameLine();
-        ImGui.TextColored(Theme.TextMuted, "v1.0.0.0  •");
+        ImGui.TextColored(Theme.TextMuted, "v1.0.0.1  •");
         ImGui.SameLine();
 
         if (Plugin.Tracker.IsTrackingActive)
@@ -110,10 +111,11 @@ public sealed class MainWindow : Window
             ImGui.TextColored(Theme.TextMuted, L.T("○ Aguardando personagem...", "○ Waiting for character..."));
         }
 
-        // Right-aligned Character filter + Language switch
+        // Right-aligned Character filter + Support Me + Language switch
+        var supportBtnWidth = 96f;
         var langBtnWidth = 68f;
-        var comboWidth = 240f;
-        var rightOffset = ImGui.GetContentRegionAvail().X - (comboWidth + langBtnWidth + 14f);
+        var comboWidth = 210f;
+        var rightOffset = ImGui.GetContentRegionAvail().X - (comboWidth + supportBtnWidth + langBtnWidth + 22f);
         if (rightOffset > 0)
         {
             ImGui.SameLine(ImGui.GetCursorPosX() + rightOffset);
@@ -143,6 +145,22 @@ public sealed class MainWindow : Window
                     selectedCharFilter = ch.ContentId;
             }
             ImGui.EndCombo();
+        }
+
+        ImGui.SameLine();
+        ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.95f, 0.32f, 0.38f, 0.90f));
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(1.00f, 0.44f, 0.49f, 1.00f));
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, new Vector4(0.80f, 0.22f, 0.28f, 1.00f));
+        if (ImGui.Button(L.T("♥ Apoiar", "♥ Support Me"), new Vector2(supportBtnWidth, 0)))
+        {
+            try { Process.Start(new ProcessStartInfo("https://ko-fi.com/n0way02") { UseShellExecute = true }); } catch { }
+        }
+        ImGui.PopStyleColor(3);
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip("Support me on Ko-fi\nhttps://ko-fi.com/n0way02");
+            if (ImGui.IsMouseClicked(ImGuiMouseButton.Right))
+                ImGui.SetClipboardText("https://ko-fi.com/n0way02");
         }
 
         ImGui.SameLine();

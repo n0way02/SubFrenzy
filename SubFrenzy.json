@@ -2,7 +2,7 @@
   "Author": "n0way02",
   "Name": "SubFrenzy",
   "InternalName": "SubFrenzy",
-  "AssemblyVersion": "1.0.0.0",
+  "AssemblyVersion": "1.0.0.1",
   "Description": "Automatic Submarine Gil & Salvaged Accessories tracker for FFXIV. Works seamlessly with AutoRetainer (including Multi-Mode across alts) to log all 8 Salvaged vendor items by exact date, character, day, month, and year with visual bar charts and bilingual EN/PT-BR UI.",
   "ApplicableVersion": "any",
   "Punchline": "Track your Submarine Gil & Salvaged loot by day, month, year, and character.",
