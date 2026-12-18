@@ -1,48 +1,52 @@
-# SubFrenzy
+<p align="center">
+  <img src="images/icon.png" alt="SubFrenzy Icon" width="128" height="128" />
+</p>
 
-**Track your FFXIV Submarine Gil & Salvaged Accessories automatically — by day, month, year, and character.**
+<h1 align="center">SubFrenzy</h1>
 
-Designed to work seamlessly alongside **AutoRetainer** (including **Multi-Mode** across all your alts), **SubFrenzy** passively detects every Submarine Salvaged Jewelry drop entering your inventory, logs it with exact calendar date and character identity, and presents interactive bar charts and detailed tables in a clean **EN / PT-BR** interface.
+<p align="center">
+  <strong>Automatic Submarine Gil &amp; Salvaged Loot Tracker for Final Fantasy XIV</strong><br/>
+  Track all 8 Salvaged vendor accessories by day, month, year, and character with visual charts and seamless AutoRetainer Multi-Mode support.
+</p>
 
----
-
-## Tracked Salvaged Items (All 8)
-
-| Item | Item ID | NPC Vendor Value |
-| :--- | :---: | :---: |
-| **Salvaged Ring** | `22500` | 8,000 gil |
-| **Salvaged Bracelet** | `22501` | 9,000 gil |
-| **Salvaged Earring** | `22502` | 10,000 gil |
-| **Salvaged Necklace** | `22503` | 13,000 gil |
-| **Extravagant Salvaged Ring** | `22504` | 27,000 gil |
-| **Extravagant Salvaged Bracelet** | `22505` | 28,500 gil |
-| **Extravagant Salvaged Earring** | `22506` | 30,000 gil |
-| **Extravagant Salvaged Necklace** | `22507` | 34,500 gil |
+<p align="center">
+  <a href="https://n0wayplugins.discloud.app"><img src="https://img.shields.io/badge/Hub-n0way_Plugins-6410C9?style=for-the-badge" alt="n0way Plugins Hub" /></a>
+  <img src="https://img.shields.io/badge/Dalamud-API_15-FFE600?style=for-the-badge" alt="API 15" />
+  <a href="https://ko-fi.com/n0way02"><img src="https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
+  <a href="https://github.com/n0way02/SubFrenzy/issues/new"><img src="https://img.shields.io/badge/Report-Issue-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Report Issue" /></a>
+</p>
 
 ---
 
 ## Features
 
-- **100% Automatic & AutoRetainer-Friendly:** Passive inventory delta tracking per character (`LocalContentId` + `Name @ World`). Zero interference with AutoRetainer loops.
-- **Smart False-Positive Guard:** Automatically ignores transfers from Retainers, Free Company Chest, Chocobo Saddlebag, Trade, Mail, and initial bag contents on login/zone change.
-- **Interactive Bar Charts:** Daily Gil chart (`7d / 14d / 30d`) and 12-Month Gil chart with hover tooltips.
-- **Complete Reports:** Overview KPIs (Today, This Month, This Year, All-Time, Daily Average & Monthly Projection), Daily Table with all 8 item columns, Monthly & Yearly summaries, and Character Ranking.
-- **Bilingual UI (EN / PT-BR):** Instant one-click switch in the top bar.
+- **Automatic Salvaged Loot Logging:** Tracks all 8 Salvaged submarine vendor items automatically as voyages are collected.
+- **AutoRetainer Multi-Mode Ready:** Works smoothly across multiple characters and alts without manual input.
+- **Detailed Analytics & Visual Bar Charts:** Inspect your Gil income by exact date, day, month, year, and character.
+- **Bilingual UI:** Clean royal-purple interface with full **English & Portuguese (PT-BR)** support.
 
 ---
 
-## Installation (Dalamud Custom Repository)
+## Installation
 
-Add the unified **n0way02** Dalamud repository in `/xlsettings` → **Experimental** → **Custom Plugin Repositories**:
-
-```text
-https://raw.githubusercontent.com/n0way02/DalamudPlugins/main/pluginmaster.json
-```
-
-Then open `/xlplugins`, search for **SubFrenzy**, and install!
+1. In-game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, add:
+   ```
+   https://n0wayplugins.discloud.app/repo.json
+   ```
+3. Click **`+`** and **Save**.
+4. Open `/xlplugins`, search for **SubFrenzy**, and install!
 
 ---
 
 ## Commands
 
-- `/subfrenzy` or `/sf` — Open/close the SubFrenzy window.
+| Command | Description |
+| --- | --- |
+| `/subfrenzy` or `/sf` | Open or close SubFrenzy |
+
+---
+
+## Support & More Plugins
+
+Part of the **[n0way Plugins](https://n0wayplugins.discloud.app)** collection. If you enjoy SubFrenzy, consider supporting development on **[Ko-fi](https://ko-fi.com/n0way02)**!
