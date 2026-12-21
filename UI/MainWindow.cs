@@ -111,11 +111,12 @@ public sealed class MainWindow : Window
             ImGui.TextColored(Theme.TextMuted, L.T("○ Aguardando personagem...", "○ Waiting for character..."));
         }
 
-        // Right-aligned Character filter + Support Me + Language switch
-        var supportBtnWidth = 96f;
+        // Right-aligned Character filter + Report Bug + Support + Language switch
+        var bugBtnWidth = 84f;
+        var supportBtnWidth = 84f;
         var langBtnWidth = 68f;
-        var comboWidth = 210f;
-        var rightOffset = ImGui.GetContentRegionAvail().X - (comboWidth + supportBtnWidth + langBtnWidth + 22f);
+        var comboWidth = 200f;
+        var rightOffset = ImGui.GetContentRegionAvail().X - (comboWidth + bugBtnWidth + supportBtnWidth + langBtnWidth + 32f);
         if (rightOffset > 0)
         {
             ImGui.SameLine(ImGui.GetCursorPosX() + rightOffset);
@@ -146,6 +147,17 @@ public sealed class MainWindow : Window
             }
             ImGui.EndCombo();
         }
+
+        ImGui.SameLine();
+        ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.18f, 0.08f, 0.30f, 0.92f));
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.72f, 0.22f, 0.22f, 1f));
+        if (ImGui.Button(L.T("Reportar Bug", "Report Bug"), new Vector2(bugBtnWidth, 0)))
+        {
+            try { Process.Start(new ProcessStartInfo("https://github.com/n0way02/SubFrenzy/issues/new") { UseShellExecute = true }); } catch { }
+        }
+        ImGui.PopStyleColor(2);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(L.T("Abrir GitHub Issues para reportar um bug ou sugerir melhoria", "Open GitHub Issues to report a bug or suggest a feature"));
 
         ImGui.SameLine();
         DrawSupportSplitPill(
